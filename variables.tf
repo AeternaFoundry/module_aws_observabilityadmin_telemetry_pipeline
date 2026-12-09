@@ -8,6 +8,10 @@ Optional:
     - tags
     - configuration (block):
         - body (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -17,6 +21,11 @@ EOT
     configuration = optional(list(object({
       body = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
